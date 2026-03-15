@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Hub - AI Agent 技能生态中心</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --bg: #0f0f1a;
+            --bg-card: #1a1a2e;
+            --bg-hover: #252542;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255,255,255,0.1);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 120px 20px 80px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(99,102,241,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139,92,246,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(236,72,153,0.1) 0%, transparent 50%);
+            animation: pulse 20s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99,102,241,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tag-hot { background: rgba(239,68,68,0.2); color: #f87171; }
+        .tag-new { background: rgba(34,197,94,0.2); color: #4ade80; }
+        .tag-popular { background: rgba(168,85,247,0.2); color: #c084fc; }
+        .tag-essential { background: rgba(59,130,246,0.2); color: #60a5fa; }
+
+        /* Pain Points Section */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pain-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border-left: 4px solid;
+        }
+
+        .pain-card.high { border-color: #ef4444; }
+        .pain-card.medium { border-color: #f59e0b; }
+        .pain-card.low { border-color: #22c55e; }
+
+        .pain-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .pain-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .solution {
+            background: rgba(99,102,241,0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .solution strong {
+            color: #818cf8;
+        }
+
+        /* Comparison Table */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .compare-table th {
+            background: rgba(99,102,241,0.1);
+            font-weight: 600;
+            color: #818cf8;
+        }
+
+        .compare-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .feature-yes { color: #4ade80; font-weight: 600; }
+        .feature-no { color: #f87171; }
+        .feature-partial { color: #fbbf24; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+        }
+
+        footer .links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #818cf8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #a5b4fc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 80px 20px 50px; }
+            .hero h1 { font-size: 2rem; }
+            .section { padding: 50px 15px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 30px; }
+            .compare-table { font-size: 0.85rem; }
+            .compare-table th, .compare-table td { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>OpenClaw Hub</h1>
+            <p>探索 AI Agent 技能生态，发现最佳实践与解决方案</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-value">50+</div>
+                    <div class="stat-label">热门 Skills</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">1K+</div>
+                    <div class="stat-label">活跃用户</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">开源免费</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hot Skills Section -->
+    <section class="section" id="skills">
+        <div class="section-header">
+            <h2>🔥 热门 Skills</h2>
+            <p>精选 OpenClaw 社区最受欢迎的技能扩展</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(59,130,246,0.2);">🤖</div>
+                    <h3>coding-agent</h3>
+                </div>
+                <p>委托编码任务给 Codex、Claude Code 或 Pi 代理，支持后台进程处理复杂开发任务。</p>
+                <div class="card-tags">
+                    <span class="tag tag-hot">HOT</span>
+                    <span class="tag tag-essential">必备</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(168,85,247,0.2);">📄</div>
+                    <h3>pdf</h3>
+                </div>
+                <p>使用模型分析 PDF 文档，支持原生 PDF 分析和文本/图片提取，适用于多种提供商。</p>
+                <div class="card-tags">
+                    <span class="tag tag-popular">常用</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(34,197,94,0.2);">🔍</div>
+                    <h3>web_search</h3>
+                </div>
+                <p>使用 Brave Search API 进行网络搜索，支持区域化和本地化搜索。</p>
+                <div class="card-tags">
+                    <span class="tag tag-essential">必备</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(239,68,68,0.2);">🌐</div>
+                    <h3>browser</h3>
+                </div>
+                <p>通过 OpenClaw 浏览器控制服务器控制浏览器，支持状态管理、标签页操作、截图等。</p>
+                <div class="card-tags">
+                    <span class="tag tag-hot">HOT</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(245,158,11,0.2);">🎨</div>
+                    <h3>canvas</h3>
+                </div>
+                <p>控制节点画布，支持呈现、隐藏、导航、评估、快照和 A2UI 推送功能。</p>
+                <div class="card-tags">
+                    <span class="tag tag-new">NEW</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(99,102,241,0.2);">💬</div>
+                    <h3>message</h3>
+                </div>
+                <p>通过频道插件发送、删除和管理消息，支持多种消息渠道和操作。</p>
+                <div class="card-tags">
+                    <span class="tag tag-popular">常用</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points Section -->
+    <section class="section" id="pain-points">
+        <div class="section-header">
+            <h2>🎯 痛点与解决方案</h2>
+            <p>社区用户反馈的常见问题及最佳实践</p>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card high">
+                <h3>🔥 授权问题频发</h3>
+                <p>飞书 OAuth 授权流程复杂，用户经常遇到 token 过期、授权失败等问题，影响使用体验。</p>
+                <div class="solution">
+                    <strong>解决方案：</strong>使用 feishu-troubleshoot skill 进行深度诊断，/feishu_doctor 命令可检查账户配置、API 连通性和授权状态。
+                </div>
+            </div>
+
+            <div class="pain-card high">
+                <h3>🤔 技能发现困难</h3>
+                <p>新用户难以快速找到适合自己的 skills，不知道哪些 skill 能解决自己的问题。</p>
+                <div class="solution">
+                    <strong>解决方案：</strong>使用 find-skills skill，通过自然语言描述需求，自动发现匹配的技能。例如："how do I do X" 或 "find a skill for X"。
+                </div>
+            </div>
+
+            <div class="pain-card medium">
+                <h3>📊 会话管理混乱</h3>
+                <p>长时间使用后，会话列表变得庞大，难以找到之前的对话记录。</p>
+                <div class="solution">
+                    <strong>解决方案：</strong>定期使用 sessions_list 工具清理旧会话，使用 memory_search 快速检索历史记录中的关键信息。
+                </div>
+            </div>
+
+            <div class="pain-card medium">
+                <h3>🔄 多模型切换不便</h3>
+                <p>不同任务需要不同模型，频繁切换模型配置较为繁琐。</p>
+                <div class="solution">
+                    <strong>解决方案：</strong>在会话级别设置模型覆盖，使用 /status 查看当前配置，使用 session_status 设置 per-session model override。
+                </div>
+            </div>
+
+            <div class="pain-card low">
+                <h3>📝 文档编写耗时</h3>
+                <p>为 skills 编写文档和示例需要花费大量时间。</p>
+                <div class="solution">
+                    <strong>解决方案：</strong>使用 discovery-interview skill 进行深度访谈，将模糊想法转化为详细规格，快速生成技术文档。
+                </div>
+            </div>
+
+            <div class="pain-card low">
+                <h3>🌐 网络工具配置复杂</h3>
+                <p>browser、web_search 等工具需要额外配置，新手难以入手。</p>
+                <div class="solution">
+                    <strong>解决方案：</strong>参考 OpenClaw 官方文档中的工具配置指南，逐步设置浏览器控制服务器和搜索 API 密钥。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alternatives Section -->
+    <section class="section" id="alternatives">
+        <div class="section-header">
+            <h2>⚖️ 平替方案对比</h2>
+            <p>OpenClaw 与其他 AI Agent 平台的详细对比</p>
+        </div>
+
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th>特性</th>
+                    <th>OpenClaw</th>
+                    <th>AutoGPT</th>
+                    <th>CrewAI</th>
+                    <th>LangChain Agent</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>部署方式</strong></td>
+                    <td class="feature-yes">本地/云端/混合</td>
+                    <td class="feature-partial">本地为主</td>
+                    <td class="feature-yes">灵活部署</td>
+                    <td class="feature-yes">云端为主</td>
+                </tr>
+                <tr>
+                    <td><strong>学习曲线</strong></td>
+                    <td class="feature-yes">低（自然语言）</td>
+                    <td class="feature-no">高（需编程）</td>
+                    <td class="feature-partial">中（需Python）</td>
+                    <td class="feature-no">高（需开发）</td>
+                </tr>
+                <tr>
+                    <td><strong>工具生态</strong></td>
+                    <td class="feature-yes">50+ Skills</td>
+                    <td class="feature-partial">插件系统</td>
+                    <td class="feature-partial">工具集成</td>
+                    <td class="feature-yes">丰富工具</td>
+                </tr>
+                <tr>
+                    <td><strong>多模型支持</strong></td>
+                    <td class="feature-yes">✅ 内置支持</td>
+                    <td class="feature-partial">⚠️ 有限</td>
+                    <td class="feature-yes">✅ 支持</td>
+                    <td class="feature-yes">✅ 原生支持</td>
+                </tr>
+                <tr>
+                    <td><strong>会话管理</strong></td>
+                    <td class="feature-yes">✅ 完善</td>
+                    <td class="feature-no">❌ 简单</td>
+                    <td class="feature-partial">⚠️ 中等</td>
+                    <td class="feature-partial">⚠️ 需自建</td>
+                </tr>
+                <tr>
+                    <td><strong>开源程度</strong></td>
+                    <td class="feature-yes">✅ 完全开源</td>
+                    <td class="feature-yes">✅ 开源</td>
+                    <td class="feature-yes">✅ 开源</td>
+                    <td class="feature-yes">✅ 开源</td>
+                </tr>
+                <tr>
+                <td><strong>适合人群</strong></td>
+                    <td>普通用户 & 开发者</td>
+                    <td>开发者 & 研究者</td>
+                    <td>Python 开发者</td>
+                    <td>企业开发者</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 50px;">
+            <div class="section-header">
+                <h3>🎯 选择建议</h3>
+            </div>
+            <div class="pain-grid">
+                <div class="pain-card" style="border-color: var(--primary);">
+                    <h3>👤 如果你是普通用户</h3>
+                    <p>想要使用 AI 自动化日常任务，不需要编程知识。</p>
+                    <div class="solution">
+                        <strong>推荐：</strong>OpenClaw —— 自然语言交互，50+ 开箱即用的 Skills，零学习成本。
+                    </div>
+                </div>
+
+                <div class="pain-card" style="border-color: var(--secondary);">
+                    <h3>👨‍💻 如果你是开发者</h3>
+                    <p>希望构建复杂的 AI Agent 系统，需要深度定制。</p>
+                    <div class="solution">
+                        <strong>推荐：</strong>CrewAI / LangChain —— 更灵活的架构，适合构建企业级应用。
+                    </div>
+                </div>
+
+                <div class="pain-card" style="border-color: var(--accent);">
+                    <h3>🔬 如果你是研究者</h3>
+                    <p>专注于自主 AI Agent 的前沿研究。</p>
+                    <div class="solution">
+                        <strong>推荐：</strong>AutoGPT —— 最活跃的自主 Agent 研究项目，实验性功能丰富。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Updates Section -->
+    <section class="section" id="updates">
+        <div class="section-header">
+            <h2>🚀 最新进展</h2>
+            <p>OpenClaw 生态的最新动态与里程碑</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(34,197,94,0.2);">🆕</div>
+                    <h3>v2.0 正式发布</h3>
+                </div>
+                <p>全新的会话管理系统，支持子代理编排、ACP 编码会话、改进的内存管理功能。</p>
+                <div class="card-tags">
+                    <span class="tag tag-new">NEW</span>
+                    <span class="tag">2024 Q4</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(168,85,247,0.2);">🤖</div>
+                    <h3>coding-agent 升级</h3>
+                </div>
+                <p>支持 Codex、Claude Code、Pi 多代理并行，新增 PR 审查和自动修复功能。</p>
+                <div class="card-tags">
+                    <span class="tag tag-hot">HOT</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(59,130,246,0.2);">🔧</div>
+                    <h3>50+ Skills 生态</h3>
+                </div>
+                <p>社区贡献的 Skills 数量突破 50 个，覆盖开发、生活、办公、娱乐等多个领域。</p>
+                <div class="card-tags">
+                    <span class="tag tag-popular">社区</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(239,68,68,0.2);">🌐</div>
+                    <h3>Clawhub 上线</h3>
+                </div>
+                <p>官方 Skills 市场 clawhub.com 正式上线，用户可以便捷地发现和安装 Skills。</p>
+                <div class="card-tags">
+                    <span class="tag tag-new">NEW</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(245,158,11,0.2);">📱</div>
+                    <h3>移动端支持</h3>
+                </div>
+                <p>iOS 和 Android 伴侣应用发布，支持手机端与 OpenClaw 交互，随时随地使用 AI。</p>
+                <div class="card-tags">
+                    <span class="tag">2024</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(99,102,241,0.2);">🎓</div>
+                    <h3>文档完善</h3>
+                </div>
+                <p>官方文档全面重构，新增 Skills 开发指南、API 参考和最佳实践教程。</p>
+                <div class="card-tags">
+                    <span class="tag tag-essential">文档</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>OpenClaw Hub - 由社区驱动，为社区服务</p>
+        <div class="links">
+            <a href="https://openclaw.ai" target="_blank">官方网站</a>
+            <a href="https://clawhub.com" target="_blank">Skills 市场</a>
+            <a href="https://github.com/openclaw/openclaw" target="_blank">GitHub</a>
+            <a href="https://discord.com/invite/clawd" target="_blank">Discord</a>
+            <a href="https://docs.openclaw.ai" target="_blank">文档</a>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.85rem; opacity: 0.6;">
+            © 2024 OpenClaw Community. 本站与 OpenClaw 官方无直接关联，由社区爱好者维护。
+        </p>
+    </footer>
+</body>
+</html>
