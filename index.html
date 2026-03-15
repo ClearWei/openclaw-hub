@@ -318,6 +318,76 @@
             color: #a5b4fc;
         }
 
+        .cta-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .cta-button.primary {
+            background: var(--gradient);
+            color: white;
+            border: none;
+        }
+
+        .cta-button.secondary {
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(236,72,153,0.08));
+            border: 1px solid rgba(99,102,241,0.25);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .step-card .num {
+            display: inline-flex;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            color: white;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .hero { padding: 80px 20px 50px; }
@@ -745,9 +815,122 @@
         </div>
     </section>
 
+    <!-- Personal Brand Section -->
+    <section class="section" id="brand">
+        <div class="section-header">
+            <h2>👤 关于我 / About Clear</h2>
+            <p>AI Native 实践者、OpenClaw 深度玩家、自动化解决方案构建者</p>
+        </div>
+        <div class="highlight-box">
+            <p style="font-size: 1.08rem; color: var(--text);">
+                我专注于把 AI Agent、自动化工作流、个人知识系统和内容增长结合起来，
+                让 AI 不只是“能聊天”，而是真正变成 <strong>能落地、能交付、能变现</strong> 的生产工具。
+            </p>
+            <div class="cta-row">
+                <a class="cta-button primary" href="#monetization">查看商业化路径</a>
+                <a class="cta-button secondary" href="#xiaohongshu">绑定小红书矩阵</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xiaohongshu Section -->
+    <section class="section" id="xiaohongshu">
+        <div class="section-header">
+            <h2>📕 小红书联动策略</h2>
+            <p>把网站做成内容中台，把小红书做成流量入口</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(239,68,68,0.2);">①</div>
+                    <h3>内容引流</h3>
+                </div>
+                <p>在小红书持续发布：AI 工具测评、OpenClaw 实战、工作流拆解、热门 Skill 推荐。每篇内容都导流到本站专题页。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(245,158,11,0.2);">②</div>
+                    <h3>网站承接</h3>
+                </div>
+                <p>网站负责承接搜索流量和沉淀信任：案例、教程、FAQ、下载资料、服务介绍，形成可复用的转化资产。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(34,197,94,0.2);">③</div>
+                    <h3>私域转化</h3>
+                </div>
+                <p>通过表单、微信、知识星球、咨询预约等方式，把感兴趣的人沉淀到私域，做咨询、训练营、定制交付。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monetization Section -->
+    <section class="section" id="monetization">
+        <div class="section-header">
+            <h2>💰 商业化路线图</h2>
+            <p>先内容获客，再做咨询/交付，最后产品化</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="num">1</div>
+                <h3>内容获客</h3>
+                <p>持续输出 OpenClaw、AI Agent、自动化案例，建立“专业 + 实战”的个人认知。</p>
+            </div>
+            <div class="step-card">
+                <div class="num">2</div>
+                <h3>轻咨询验证</h3>
+                <p>提供 1v1 咨询、方案诊断、工作流设计，快速验证哪些需求最愿意付费。</p>
+            </div>
+            <div class="step-card">
+                <div class="num">3</div>
+                <h3>标准化服务</h3>
+                <p>把高频需求打包成服务：AI 助手搭建、自动化系统部署、企业内部知识库问答、个人效率系统。</p>
+            </div>
+            <div class="step-card">
+                <div class="num">4</div>
+                <h3>数字产品变现</h3>
+                <p>售卖模板、Prompt 包、Skill 集合、课程、训练营、会员订阅，形成可复制收入。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offer Section -->
+    <section class="section" id="offer">
+        <div class="section-header">
+            <h2>🧩 可售卖产品 / 服务方向</h2>
+            <p>建议先从高客单、低开发成本的服务开始</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(99,102,241,0.2);">🛠️</div>
+                    <h3>AI 自动化搭建</h3>
+                </div>
+                <p>帮客户搭建 OpenClaw / Agent 工作流，例如客服、内容生产、知识库问答、日报周报生成。</p>
+                <div class="card-tags"><span class="tag tag-hot">高客单</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(168,85,247,0.2);">🎓</div>
+                    <h3>训练营 / 咨询</h3>
+                </div>
+                <p>做 AI Agent 入门营、企业内训、1v1 咨询，把你的实战经验转化为服务收入。</p>
+                <div class="card-tags"><span class="tag tag-popular">易启动</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: rgba(34,197,94,0.2);">📦</div>
+                    <h3>数字产品</h3>
+                </div>
+                <p>售卖 Skill 清单、自动化模板、行业解决方案包、部署手册、Prompt 资产包。</p>
+                <div class="card-tags"><span class="tag tag-essential">可复制</span></div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer>
-        <p>OpenClaw Hub - 由社区驱动，为社区服务</p>
+        <p>OpenClaw Hub · Clear 的 AI Agent 实战站点</p>
         <div class="links">
             <a href="https://openclaw.ai" target="_blank">官方网站</a>
             <a href="https://clawhub.com" target="_blank">Skills 市场</a>
@@ -760,4 +943,6 @@
         </p>
     </footer>
 </body>
+</html>
+y>
 </html>

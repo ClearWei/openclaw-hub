@@ -3,7 +3,7 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen)](https://YOUR_USERNAME.github.io/openclaw-hub)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> OpenClaw Hub - AI Agent 技能生态中心
+> OpenClaw Hub - Clear 的 AI Agent 实战与商业化探索站点
 
 一个展示 OpenClaw 热门技能、最新进展、平替方案对比、痛点及解决方案的社区网站。
 
